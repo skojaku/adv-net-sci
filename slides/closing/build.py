@@ -81,7 +81,9 @@ footer: ""
 <style>
 section.L-d .overlay.r {{ left: auto; right: 44px; }}
 section.L-d .overlay .big {{ font-size: 44px; line-height: 1.25; font-weight: 700; }}
-section.L-d .overlay .q {{ font-family: 'Libre Baskerville', Georgia, serif; font-style: italic; font-size: 40px; line-height: 1.35; }}
+section.L-d .overlay .q {{ font-family: 'Libre Baskerville', Georgia, serif; font-style: italic; font-size: 54px; line-height: 1.3; }}
+section.L-d .overlay.top {{ top: 32px; bottom: auto; left: 44px; right: 44px; max-width: none; text-align: center; padding: 22px 30px; }}
+section.L-d .credit.br {{ position: absolute; left: 16px; bottom: 10px; font-size: 16px; color: #ffffff; text-shadow: 0 0 4px #000; }}
 section.L-d .overlay .who {{ display: block; margin-top: 8px; font-size: 24px; color: #6b6b6b; }}
 section .fig.sk {{ width: 1000px; margin: 0 auto; }}
 section .vid {{ display:flex; justify-content:center; align-items:flex-start; margin:0; position:absolute; top:0; left:0; right:0; }}
@@ -155,14 +157,14 @@ Optional joke: "I also run. Nobody takes my picture."
 
 </div>
 
-<div class="overlay">
+<div class="overlay top">
 
-<span class="q">“Performance is about <span class="cool">you</span>. … Success, however, is about <span class="hot">us</span>.”</span>
+<span class="q">“Performance is about <span class="cool">you</span>. …<br>Success, however, is about <span class="hot">us</span>.”</span>
 <span class="who">Albert-László Barabási, <i>The Formula</i> (2018)</span>
 
-<span class="credit">{CREDIT}</span>
-
 </div>
+
+<span class="credit br">{CREDIT}</span>
 
 <!--
 [4] Same person, same day, the other half of the picture. He ran alone; the success is the people at the fence.
