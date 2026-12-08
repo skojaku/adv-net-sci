@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate closing.md: the last five minutes of the course (six slides, house style).
+"""Generate closing.md: the last five minutes of the course (seven slides, house style).
 
     python3 build.py && marp closing.md --theme-set theme.css --html --allow-local-files --no-stdin -o closing.html
 
@@ -35,32 +35,18 @@ def line(x1, y1, x2, y2, col=K.INK, w=4, dash=""):
 
 
 def sketch_node():
-    """Left: a node alone. Right: the same node with its neighbours."""
-    b = ""
-    # left: alone
-    b += disc(170, 190, 34, K.RED)
-    b += K.t(170, 290, "alone", 44, K.GREY)
-    b += K.t(170, 338, "nothing to compute", 36, K.GREY)
-    # right: with neighbours
-    cx, cy = 660, 190
-    nb = [(cx + 165 * math.cos(a), cy + 150 * math.sin(a)) for a in
-          [math.radians(d) for d in (-150, -95, -35, 20, 85, 150)]]
-    far = [(940, 70), (950, 300), (400, 60), (395, 320)]
-    edges_far = [(2, 0), (3, 0), (3, 1), (4, 1), (1, 2), (0, 2), (5, 3), (0, 3)]
-    for i, j in edges_far:
-        b += line(*nb[i], *far[j], col=K.GREY, w=3)
-    for i, j in [(0, 1), (2, 3), (4, 5)]:
-        b += line(*nb[i], *nb[j], col=K.GREY, w=3)
+    """Left: a node alone. Right: the same node with its neighbours. No text."""
+    b = disc(190, 200, 40, K.RED)
+    b += K.arrow(300, 200, 430, 200, K.GREY, 6, 18)
+    cx, cy = 720, 200
+    nb = [(cx + 190 * math.cos(a), cy + 160 * math.sin(a)) for a in
+          [math.radians(d) for d in (-162, -90, -18, 54, 126)]]
     for p in nb:
         b += line(cx, cy, *p, col=K.INK, w=5)
-    for p in far:
-        b += disc(*p, 17, PALE, K.GREY, 3)
     for p in nb:
-        b += disc(*p, 25, PALE_BLUE, K.BLUE, 4)
-    b += disc(cx, cy, 34, K.RED)
-    b += K.t(670, 408, "degree, centrality, community, embedding", 40, K.BLUE)
-    b += K.arrow(260, 190, 372, 190, K.GREY, 5, 16)
-    return K.svg(1000, 430, b, "max-height:430px;")
+        b += disc(*p, 30, PALE_BLUE, K.BLUE, 4)
+    b += disc(cx, cy, 40, K.RED)
+    return K.svg(1000, 400, b, "max-height:400px;")
 
 
 def sketch_karate():
@@ -73,13 +59,9 @@ def sketch_karate():
     rise = [(x02, yb - 20), (680, yb - 60), (750, yb - 125), (820, yb - 205), (900, yb - 285)]
     b += f'<polyline points="{" ".join(f"{x},{y}" for x, y in flat)}" fill="none" stroke="{K.GREY}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
     b += f'<polyline points="{" ".join(f"{x},{y}" for x, y in rise)}" fill="none" stroke="{K.RED}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'
-    b += line(x02, yb + 4, x02, 120, K.GREY, 3, "8 8")
-    b += K.t(x0, yb + 48, "1977", 38, K.INK) + K.t(x02, yb + 48, "2002", 38, K.INK)
-    b += K.t(60, 185, "citations per year", 36, K.GREY, extra="transform-box:fill-box;transform-origin:center;transform:rotate(-90deg);")
-    b += K.t(360, 250, "same paper, same quality", 42, K.GREY)
-    b += K.t(x02 - 20, 62, "Girvan &amp; Newman use it", 38, K.GREY, anchor="end")
-    b += K.t(x02 - 20, 102, "to test community detection", 38, K.GREY, anchor="end")
-    b += K.t(905, yb + 48, "today", 38, K.INK)
+    b += line(x02, yb + 4, x02, 150, K.GREY, 3, "8 8")
+    b += K.t(x0, yb + 48, "1977", 40, K.INK) + K.t(x02, yb + 48, "2002", 40, K.INK) + K.t(905, yb + 48, "today", 40, K.INK)
+    b += K.t(x02, 125, "Girvan &amp; Newman", 42, K.GREY)
     return K.svg(1000, 400, b, "max-height:410px;")
 
 
@@ -102,6 +84,8 @@ section.L-d .overlay .big {{ font-size: 44px; line-height: 1.25; font-weight: 70
 section.L-d .overlay .q {{ font-family: 'Libre Baskerville', Georgia, serif; font-style: italic; font-size: 40px; line-height: 1.35; }}
 section.L-d .overlay .who {{ display: block; margin-top: 8px; font-size: 24px; color: #6b6b6b; }}
 section .fig.sk {{ width: 1000px; margin: 0 auto; }}
+section .vid {{ display:flex; justify-content:center; align-items:flex-start; margin:0; position:absolute; top:0; left:0; right:0; }}
+section .vid video {{ height: 692px; width: auto; display:block; }}
 </style>
 
 <!-- _class: L-f -->
@@ -109,7 +93,7 @@ section .fig.sk {{ width: 1000px; margin: 0 auto; }}
 ## What does network science teach you about your <span class="hot">life</span>?
 
 <!--
-[1] The last 5 to 6 minutes of the course. Six slides: 0.5 + 1 + 1 + 1 + 1.5 + 1 min.
+[1] The last 5 to 6 minutes of the course. Seven slides: 0.5 + 1 + 1 + 1 + 1 + 1 + 0.5 min.
 Ask the room and take one or two answers before the next slide.
 -->
 
@@ -203,7 +187,24 @@ Zachary's karate club paper (1977), which you used in this course: few citations
 as a benchmark for community detection. Ke et al. (PNAS 2015) date its awakening to 2005. The paper did not change. The community did.
 A high-quality paper does not always get many citations, and a highly cited paper is not always high quality.
 Our model: a paper is cited when a community's attention is near it. Citations are success given by the people around the paper.
-The curve is a sketch, not data: no numbers on the vertical axis.
+The curve is a sketch of citations per year, not data: no vertical scale. Flat = same paper, same quality.
+-->
+
+---
+
+<!-- _class: L-d -->
+<!-- _footer: "{CCM}" -->
+<!-- _backgroundColor: "#001C48" -->
+
+## Sleeping beauties wake up when a community moves to them
+
+<div class="vid"><video src="assets/aps.mp4" poster="assets/aps-poster.png" autoplay loop muted playsinline></video></div>
+
+<!--
+[6] Screen recording from the paper (Fig. 3B, animated): physics papers (APS) on the map learned by the model, 1951 onward.
+Yellow: where one community publishes in that year. Red dots: sleeping beauties (papers ignored for decades) that wake up in 1994.
+The community is far from them at first and drifts toward them; then they are cited. Ask the room: can you find the moment?
+Plays only in the HTML export; the PDF shows the first frame.
 -->
 
 ---
@@ -217,7 +218,7 @@ You need them to succeed.
 They need you to succeed.
 
 <!--
-[6] The message. Whether you succeed is not decided by you alone: it also depends on who you are with.
+[7] The message. Whether you succeed is not decided by you alone: it also depends on who you are with.
 You cannot succeed without someone's help, and you have the power to make someone else succeed.
 Optional joke to end: "You can start with the course evaluation."
 -->
