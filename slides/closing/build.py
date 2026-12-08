@@ -82,7 +82,10 @@ footer: ""
 section.L-d .overlay.r {{ left: auto; right: 44px; }}
 section.L-d .overlay .big {{ font-size: 44px; line-height: 1.25; font-weight: 700; }}
 section.L-d .overlay .q {{ font-family: 'Libre Baskerville', Georgia, serif; font-style: italic; font-size: 54px; line-height: 1.3; }}
-section.L-d .overlay.top {{ top: 32px; bottom: auto; left: 44px; right: 44px; max-width: none; text-align: center; padding: 22px 30px; }}
+section.L-d .overlay.top {{ top: 0; bottom: auto; left: 0; right: 0; height: 200px; box-sizing: border-box; max-width: none; text-align: center; padding: 14px 30px 0; border-radius: 0; background: #FDFBF7 url('figures/washi-scan.jpg') center / cover no-repeat; }}
+section.L-d .overlay.top .q {{ font-size: 50px; line-height: 1.25; }}
+section.L-d .fig.low {{ top: 200px; }}
+section.L-d .fig.low img {{ width: 1280px !important; height: 520px; max-height: none; object-fit: cover; object-position: 50% 0; }}
 section.L-d .credit.br {{ position: absolute; left: 16px; bottom: 10px; font-size: 16px; color: #ffffff; text-shadow: 0 0 4px #000; }}
 section.L-d .overlay .who {{ display: block; margin-top: 8px; font-size: 24px; color: #6b6b6b; }}
 section .fig.sk {{ width: 1000px; margin: 0 auto; }}
@@ -151,7 +154,7 @@ Optional joke: "I also run. Nobody takes my picture."
 
 ## Performance is about you. Success is about us.
 
-<div class="fig">
+<div class="fig low">
 
 ![](assets/bolt_fans.jpg)
 
