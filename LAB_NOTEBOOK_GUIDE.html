@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Sadamori Kojaku">
-<meta name="dcterms.date" content="2026-11-19">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>Advanced Topics in Network Science</title>
 <style>
@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-a0addcd269d742dbfb5bcd2be139ffc6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a93cf34412077529a539e0ceaebe4c31.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7dd79bb77ecb3ae9cc8f78d2ab8027fb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -646,6 +646,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#the-teaching-figure-is-not-the-students-task" id="toc-the-teaching-figure-is-not-the-students-task" class="nav-link" data-scroll-target="#the-teaching-figure-is-not-the-students-task">The teaching figure is not the student’s task</a></li>
   <li><a href="#the-answer-copy" id="toc-the-answer-copy" class="nav-link" data-scroll-target="#the-answer-copy">The answer copy</a></li>
   <li><a href="#a-lab-that-needs-graph-tool-m05" id="toc-a-lab-that-needs-graph-tool-m05" class="nav-link" data-scroll-target="#a-lab-that-needs-graph-tool-m05">A lab that needs graph-tool (m05)</a></li>
+  <li><a href="#a-lab-that-trains-word2vec-m08" id="toc-a-lab-that-trains-word2vec-m08" class="nav-link" data-scroll-target="#a-lab-that-trains-word2vec-m08">A lab that trains word2vec (m08)</a></li>
   <li><a href="#checking-a-notebook-before-calling-it-done" id="toc-checking-a-notebook-before-calling-it-done" class="nav-link" data-scroll-target="#checking-a-notebook-before-calling-it-done">Checking a notebook before calling it done</a></li>
   </ul></li>
   </ul>
@@ -673,7 +674,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 19, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -688,7 +689,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="the-lab-notebook-a-sheet-hands-off-to" class="level1">
 <h1>The lab notebook a sheet hands off to</h1>
 <p>How the marimo notebook at the end of a pen-and-paper sheet is built, and the two things about molab that will otherwise cost an afternoon. The sheet itself is <code>.claude/skills/pen-and-paper/SKILL.md</code>; this file is the notebook half of the same deliverable.</p>
-<p>A sheet’s last part sends the student to a marimo notebook that runs, by machine, the thing they have just done in pencil. Three of them exist, under <code>lecture-note/m01-euler_tour/pen-and-paper/</code>, <code>lecture-note/m02-small-world/pen-and-paper/</code> and <code>lecture-note/m05-clustering/pen-and-paper/</code> (the last is not tied to a sheet; see <a href="#a-lab-that-needs-graph-tool-m05">the graph-tool lab</a>), and each directory holds:</p>
+<p>A sheet’s last part sends the student to a marimo notebook that runs, by machine, the thing they have just done in pencil. Four of them exist, under <code>lecture-note/m01-euler_tour/pen-and-paper/</code>, <code>lecture-note/m02-small-world/pen-and-paper/</code>, <code>lecture-note/m05-clustering/pen-and-paper/</code> and <code>lecture-note/m08-embedding/pen-and-paper/</code> (the last two are not tied to a sheet; see <a href="#a-lab-that-needs-graph-tool-m05">the graph-tool lab</a> and <a href="#a-lab-that-trains-word2vec-m08">the gensim lab</a>), and each directory holds:</p>
 <ul>
 <li><code>lab.py</code> — the student’s copy</li>
 <li><code>lecture-hall.css</code> — the look, copied verbatim from the mini-project’s <code>assignment/lecture-hall.css</code></li>
@@ -790,6 +791,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Also checked on macOS arm64, from an empty install directory, in a headless Chrome. conda-forge builds graph-tool 3.9 for <code>linux-64</code> and <code>osx-arm64</code> only. Intel Macs and ARM Linux stop at 2.98, so the notebook stops there with a plain sentence rather than a solver log.</p>
 <p><strong>molab is slow for graph-tool’s sampler: about 35 times slower than a laptop.</strong> Measured in molab’s own terminal (20 CPUs shown, x86-64, and the thread count made no difference): 20 sampling draws of 10 sweeps took 14 s on the airport network, against 0.4 s on a Mac. The first version asked for 300 draws of 10 sweeps, which ran for more than two minutes and then the kernel dropped. The sampler now takes a draw after every sweep and does not wait for the chain to settle (150 draws on the airports, 300 on football): about 0.4 s on a Mac, and about 10 s on molab. A cell that runs for minutes on molab is a cell that loses the room, so time any new graph-tool call there, not on a laptop.</p>
 <p><strong>The answers differ between machines.</strong> On the same data and the same seed, the airport fit gave 13 blocks on a Mac and 8 on molab, the airlines-and-airports fit gave 5 blocks and 2, and the hierarchy was 17 to 2 to 1 on one and 13 to 3 to 1 on the other. Even the number of threads changes it, so the worker pins graph-tool to one thread. Nothing in the notebook may therefore say how many blocks there are or which block is which. Every sentence under a figure is computed from the fit (<code>pct(...)</code>, <code>argmax</code>, counts), and the “which block holds Alaska” question is marked against the fit that was drawn. Keep it that way, and look at what molab draws before class, because that is what the students see.</p>
+</section>
+<section id="a-lab-that-trains-word2vec-m08" class="level2">
+<h2 class="anchored" data-anchor-id="a-lab-that-trains-word2vec-m08">A lab that trains word2vec (m08)</h2>
+<p><code>m08-embedding/pen-and-paper/lab.py</code> follows the two lab slides of the m08 deck. It is the minimal shape the lecturer asked for (2026-11-09): no checks, no waiting cards, raw outputs (the edge table, the walks as a DataFrame of names, the vectors as a DataFrame), one blank (<code>random_walk_with_restart</code>). The data is read with pandas from <code>lecture-note/assets/data/lesmis/</code> on the <code>main</code> branch on GitHub, the walks are NumPy (<code>rng.choice(np.flatnonzero(A[i]))</code>), and the picture puts the embedding (PCA) next to the network (igraph layout, drawn with Altair so names show on hover), both coloured by the node’s place in the embedding: left to right blue, grey, red; top to bottom dark, grey, light. Found while building it:</p>
+<ul>
+<li><strong>Sections start folded, by script.</strong> marimo keeps the folded state of a section in the browser, not in the file (<code>CellConfig</code> has no such field), so the last cell is an anywidget (<code>FoldSections</code>) that clicks marimo’s fold toggle of every <code>h2</code> cell once per page load, then scrolls to the top. The toggle is <code>div.absolute.top-5.-left-7 &gt; button</code> inside the cell and the folded band is <code>div.h-9.bg-muted.rounded-b.cursor-pointer</code>; <code>FOLD_CSS</code> (a raw string, because of <code>\-left-7</code>) makes both larger and rust-coloured. These are marimo 0.25 class names: check them after a marimo upgrade.</li>
+<li><strong>gensim prints a line that looks like an error.</strong> gensim 4.4.0’s compiled code now and then writes <code>Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'</code> with no exception set (seen with numpy 1.26 and 2.x alike). The training is fine. <code>embed()</code> wraps the call in <code>quiet()</code>, which sends stderr to a buffer.</li>
+<li><strong>numpy 2 on macOS warns about <code>@</code>.</strong> With Accelerate, a float64 matmul on finite input raises <code>RuntimeWarning: divide by zero encountered in matmul</code>. The kit’s PCA uses sums, not <code>@</code>.</li>
+<li><strong>marimo warns about integer column names</strong> when it shows <code>pd.DataFrame(sentences)</code> or the vectors; the kit filters that warning.</li>
+<li><strong>The plain walk is already local on Les Misérables.</strong> With 20 walks of 40 nodes per character, the characters closest to Valjean share only about half their names between seeds, and the restart walk changes them little. The training pairs change clearly: with α = 0.5 about 31% of pairs are the same character twice (7% for the plain walk), and the mean distance between the two characters of a pair falls from 1.27 to 0.87 links.</li>
+</ul>
 </section>
 <section id="checking-a-notebook-before-calling-it-done" class="level2">
 <h2 class="anchored" data-anchor-id="checking-a-notebook-before-calling-it-done">Checking a notebook before calling it done</h2>

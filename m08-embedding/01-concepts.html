@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Sadamori Kojaku">
-<meta name="dcterms.date" content="2026-11-19">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>From Wiring Diagram to Map – Advanced Topics in Network Science</title>
 <style>
@@ -69,7 +69,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-a0addcd269d742dbfb5bcd2be139ffc6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a93cf34412077529a539e0ceaebe4c31.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7dd79bb77ecb3ae9cc8f78d2ab8027fb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -730,7 +730,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 19, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -2667,7 +2667,7 @@ P(v_{t+1} = x \mid v_t = v,\ v_{t-1} = s) \propto
 <h2 class="anchored" data-anchor-id="what-embeddings-cannot-do">What embeddings cannot do</h2>
 <p>Four limitations to keep in view.</p>
 <p><strong>Choosing <span class="math inline">d</span> is a real decision.</strong> Too small and structure is destroyed; too large and the embedding starts fitting noise and stops generalizing. There is no formula. Typical values are 64 to 256, chosen by downstream validation.</p>
-<p><strong>Embeddings are not unique or stable.</strong> Neural methods use random initialization and random walks, so two runs give different vectors. Worse, <em>every</em> embedding is defined only up to rotation: if <span class="math inline">\mathbf{U}</span> is optimal, so is <span class="math inline">\mathbf{U}\mathbf{R}</span> for any orthogonal <span class="math inline">\mathbf{R}</span>, since <span class="math inline">\mathbf{U}\mathbf{R}(\mathbf{U}\mathbf{R})^\top = \mathbf{U}\mathbf{U}^\top</span>.</p>
+<p><strong>Embeddings are not unique or stable.</strong> Neural methods use random initialization and random walks, so two runs give different vectors. Worse, the coordinates themselves are not fixed. If a model scores a pair of nodes by <span class="math inline">\mathbf{U}\mathbf{U}^\top</span>, then <span class="math inline">\mathbf{U}</span> and <span class="math inline">\mathbf{U}\mathbf{R}</span> give every pair the same score for any orthogonal <span class="math inline">\mathbf{R}</span> (a rotation or a reflection), since <span class="math inline">\mathbf{U}\mathbf{R}(\mathbf{U}\mathbf{R})^\top = \mathbf{U}\mathbf{U}^\top</span>. DeepWalk and node2vec keep an in vector <span class="math inline">\mathbf{u}_i</span> and an out vector <span class="math inline">\mathbf{v}_i</span> for each node, as in skip-gram, and score a pair by <span class="math inline">\mathbf{v}_j^\top\mathbf{u}_i</span>. Replacing every <span class="math inline">\mathbf{u}_i</span> by <span class="math inline">\mathbf{M}\mathbf{u}_i</span> and every <span class="math inline">\mathbf{v}_j</span> by <span class="math inline">\mathbf{M}^{-\top}\mathbf{v}_j</span>, for any invertible matrix <span class="math inline">\mathbf{M}</span>, leaves all scores unchanged. The freedom is larger than rotation.</p>
 <p>The practical consequence bites constantly: you cannot compare individual coordinates across two runs, and you cannot compare embeddings of two networks trained separately. Only <em>relative</em> quantities within a single embedding — distances, angles, rankings — carry meaning. Anyone trying to track how a node “moved” between two snapshots of an evolving network has to align the two embeddings first.</p>
 <p><strong>You cannot preserve everything at once.</strong> Local structure (who is adjacent to whom) and global structure (the large-scale shape) compete for the same <span class="math inline">d</span> dimensions. Methods differ mainly in which they sacrifice: Laplacian eigenmaps favor local, node2vec with long walks favors global.</p>
 <p><strong>Most methods assume the network is static and undirected.</strong> A new node requires retraining from scratch under DeepWalk or node2vec, since its vector never existed. Handling that — generating embeddings for unseen nodes — is the <em>inductive</em> problem, and it is one of the motivations for the graph neural networks of Module 9.</p>
