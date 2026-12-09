@@ -296,10 +296,49 @@ M05 = [
     ),
 ]
 
+# ---------------------------------------------------------------------------
+# Module 8 -- character embeddings. Two blanks, coded in class: the random
+# walk and the random walk with restart.
+# ---------------------------------------------------------------------------
+M08 = [
+    (
+        """def random_walk(A, start, length, rng):
+    walk = [start]
+    # ✍️ your code here
+    return walk""",
+        """def random_walk(A, start, length, rng):
+    walk = [start]
+    # ✍️ your code here
+    while len(walk) < length:
+        walk.append(rng.choice(np.flatnonzero(A[walk[-1]])))  # a random neighbour
+    return walk""",
+    ),
+    (
+        """def random_walk_with_restart(A, start, length, alpha, rng):
+    walk = [start]
+    # ✍️ your code here
+    return walk""",
+        """def random_walk_with_restart(A, start, length, alpha, rng):
+    walk = [start]
+    # ✍️ your code here
+    while len(walk) < length:
+        if rng.random() < alpha:
+            walk.append(start)  # restart
+        else:
+            walk.append(rng.choice(np.flatnonzero(A[walk[-1]])))  # a random neighbour
+    return walk""",
+    ),
+    (
+        "    # Lab · Character embeddings\n",
+        "    # Lab · Character embeddings — worked copy\n",
+    ),
+]
+
 MODULES = {
     "m01-euler_tour": M01,
     "m02-small-world": M02,
     "m05-clustering": M05,
+    "m08-embedding": M08,
 }
 
 

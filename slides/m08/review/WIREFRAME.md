@@ -75,4 +75,4 @@
 
 ## ノートブック(ラボ)
 
-`notebooks/m08-network-embedding/lab-walks.py`(学生用)、`lab-walks-solution.py`(解答つき)。marimo、約13セル。内容は、レ・ミゼラブルの読み込み、`random_walk` と `simulate_walks`、`embed`(gensim の Word2Vec)、キャラクターのドロップダウンと PCA の散布図、最近傍表、`ppr_walk`(学生の課題、スタブは通常のウォークを返す)、$\alpha$ のスライダー、通常のウォークとの比較です。Python は `>=3.10,<3.14` に固定。molab へのアップロード、短縮リンク、QR は未作業です(スライド 12 はプレースホルダ)。
+`lecture-note/m08-embedding/pen-and-paper/lab.py`(学生用)と `lab-solutions.py`(`tools/build_lab_notebooks.py m08-embedding` が生成)。4節(データ、ランダムウォーク、word2vec、リスタート付きランダムウォーク)。データは GitHub の main から pandas で読み、ウォークは NumPy。出力は生のデータ(辺の表、名前に直したウォークの表、ベクトルの表)。埋め込み(PCA)とネットワーク(igraph の配置)を、埋め込みの位置で決めた色で並べる。✍️ は `random_walk_with_restart` の1つ。セクションは開いた時点で折りたたまれる。QR は `m08lab-qr.png`(go.skojaku.com/m08lab)。molab へのアップロードと短縮リンクの設定はまだ。

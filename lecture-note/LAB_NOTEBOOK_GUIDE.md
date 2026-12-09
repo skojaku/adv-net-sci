@@ -6,11 +6,13 @@ is `.claude/skills/pen-and-paper/SKILL.md`; this file is the notebook half of
 the same deliverable.
 
 A sheet's last part sends the student to a marimo notebook that runs, by
-machine, the thing they have just done in pencil. Three of them exist, under
+machine, the thing they have just done in pencil. Four of them exist, under
 `lecture-note/m01-euler_tour/pen-and-paper/`,
-`lecture-note/m02-small-world/pen-and-paper/` and
-`lecture-note/m05-clustering/pen-and-paper/` (the last is not tied to a sheet;
-see [the graph-tool lab](#a-lab-that-needs-graph-tool-m05)), and each directory
+`lecture-note/m02-small-world/pen-and-paper/`,
+`lecture-note/m05-clustering/pen-and-paper/` and
+`lecture-note/m08-embedding/pen-and-paper/` (the last two are not tied to a
+sheet; see [the graph-tool lab](#a-lab-that-needs-graph-tool-m05) and
+[the gensim lab](#a-lab-that-trains-word2vec-m08)), and each directory
 holds:
 
 - `lab.py` — the student's copy
@@ -230,6 +232,44 @@ are or which block is which. Every sentence under a figure is computed from the
 fit (`pct(...)`, `argmax`, counts), and the "which block holds Alaska" question
 is marked against the fit that was drawn. Keep it that way, and look at what molab
 draws before class, because that is what the students see.
+
+## A lab that trains word2vec (m08)
+
+`m08-embedding/pen-and-paper/lab.py` follows the two lab slides of the m08
+deck. It is the minimal shape the lecturer asked for (2026-11-09): no checks,
+no waiting cards, raw outputs (the edge table, the walks as a DataFrame of
+names, the vectors as a DataFrame), one blank (`random_walk_with_restart`).
+The data is read with pandas from `lecture-note/assets/data/lesmis/` on the
+`main` branch on GitHub, the walks are NumPy (`rng.choice(np.flatnonzero(A[i]))`),
+and the picture puts the embedding (PCA) next to the network (igraph layout,
+drawn with Altair so names show on hover), both coloured by the node's place
+in the embedding: left to right blue, grey, red; top to bottom dark, grey,
+light. Found while building it:
+
+- **Sections start folded, by script.** marimo keeps the folded state of a
+  section in the browser, not in the file (`CellConfig` has no such field), so
+  the last cell is an anywidget (`FoldSections`) that clicks marimo's fold
+  toggle of every `h2` cell once per page load, then scrolls to the top. The
+  toggle is `div.absolute.top-5.-left-7 > button` inside the cell and the folded
+  band is `div.h-9.bg-muted.rounded-b.cursor-pointer`; `FOLD_CSS` (a raw
+  string, because of `\-left-7`) makes both larger and rust-coloured. These are
+  marimo 0.25 class names: check them after a marimo upgrade.
+- **gensim prints a line that looks like an error.** gensim 4.4.0's compiled
+  code now and then writes `Exception ignored in:
+  'gensim.models.word2vec_inner.our_dot_float'` with no exception set (seen with
+  numpy 1.26 and 2.x alike). The training is fine. `embed()` wraps the call in
+  `quiet()`, which sends stderr to a buffer.
+- **numpy 2 on macOS warns about `@`.** With Accelerate, a float64 matmul on
+  finite input raises `RuntimeWarning: divide by zero encountered in matmul`.
+  The kit's PCA uses sums, not `@`.
+- **marimo warns about integer column names** when it shows
+  `pd.DataFrame(sentences)` or the vectors; the kit filters that warning.
+- **The plain walk is already local on Les Misérables.** With 20 walks of 40
+  nodes per character, the characters closest to Valjean share only about half
+  their names between seeds, and the restart walk changes them little. The
+  training pairs change clearly: with α = 0.5 about 31% of pairs are the same
+  character twice (7% for the plain walk), and the mean distance between the
+  two characters of a pair falls from 1.27 to 0.87 links.
 
 ## Checking a notebook before calling it done
 
